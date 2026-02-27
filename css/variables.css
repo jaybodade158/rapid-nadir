@@ -1,0 +1,192 @@
+:root {
+  /* Apple-Inspired Design Tokens */
+
+  /* Backgrounds */
+  --bg-app: #f5f5f7;
+  --bg-panel: rgba(255, 255, 255, 0.3);
+
+  /* Glassmorphism — Subtle Frosted Glass */
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --glass-highlight: rgba(255, 255, 255, 0.4);
+  --glass-blur: blur(20px) saturate(180%);
+
+  --glass-bg-thin: rgba(255, 255, 255, 0.12);
+  --glass-bg-regular: rgba(255, 255, 255, 0.2);
+  --glass-bg-thick: rgba(255, 255, 255, 0.35);
+  --glass-bg-card: rgba(255, 255, 255, 0.22);
+
+  /* Shadows — Soft, Minimal */
+  --glass-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  --glass-shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.08);
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+  /* Accents */
+  --accent-blue: #007AFF;
+  --accent-purple: #AF52DE;
+  --accent-green: #34C759;
+  --accent-gold: #FF9F0A;
+
+  /* Text — Apple-style Gray Scale */
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-muted: #86868b;
+
+  /* Glows */
+  --glow-strong: 0 4px 16px var(--theme-color-shadow);
+  --glow-subtle: 0 2px 8px var(--theme-color-shadow);
+
+  /* Spacing — 8pt Grid */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* Border Radius */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Animation */
+  --ease-spring: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --transition-fast: 0.2s var(--ease-spring);
+  --transition-normal: 0.3s var(--ease-spring);
+  --transition-slow: 0.5s var(--ease-spring);
+
+  /* Typography — Modern Futuristic */
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Scale — sized for smartboard readability (3-10 ft viewing) */
+  --text-xs: 0.8rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.625rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 2.75rem;
+
+  --font-light: 300;
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+}
+
+/* ─── 4K Smartboard Responsive Typography Scale ─── */
+html {
+  font-size: 16px;
+  /* Base for standard desktop (1080p-1440p) */
+}
+
+@media (min-width: 1920px) {
+  html {
+    font-size: 18px;
+    /* Slightly larger for 2K displays */
+  }
+}
+
+@media (min-width: 2560px) {
+  html {
+    font-size: 24px;
+    /* Scaled for 4K / Large Smartboards */
+  }
+}
+
+@media (min-width: 3840px) {
+  html {
+    font-size: 32px;
+    /* Massive scale for Ultra 4K native rendering */
+  }
+}
+
+/* Theme — Math (Blue) */
+[data-theme="math"] {
+  --theme-primary: var(--accent-blue);
+  --theme-bg-gradient: linear-gradient(160deg, #f0f4f8 0%, #e8f0fe 50%, #dbeafe 100%);
+  --theme-color-shadow: rgba(0, 122, 255, 0.15);
+  --theme-text-accent: #0066CC;
+}
+
+/* Theme — History (Warm) */
+[data-theme="history"] {
+  --theme-primary: var(--accent-gold);
+  --theme-bg-gradient: linear-gradient(160deg, #f5f5f7 0%, #fef7ed 50%, #fef3c7 100%);
+  --theme-color-shadow: rgba(255, 159, 10, 0.15);
+  --theme-text-accent: #CC7700;
+}
+
+/* Theme — Science (Green) */
+[data-theme="science"] {
+  --theme-primary: var(--accent-green);
+  --theme-bg-gradient: linear-gradient(160deg, #f0f5f0 0%, #ecfdf5 50%, #d1fae5 100%);
+  --theme-color-shadow: rgba(52, 199, 89, 0.15);
+  --theme-text-accent: #248A3D;
+}
+
+/* Theme — Literature (Purple) */
+[data-theme="literature"] {
+  --theme-primary: #AF52DE;
+  --theme-bg-gradient: linear-gradient(160deg, #f5f0f7 0%, #f3e8ff 50%, #e9d5ff 100%);
+  --theme-color-shadow: rgba(175, 82, 222, 0.15);
+  --theme-text-accent: #8B3EAF;
+}
+
+/* Theme — Physics (Indigo) */
+[data-theme="physics"] {
+  --theme-primary: #5856D6;
+  --theme-bg-gradient: linear-gradient(160deg, #f0f0f8 0%, #eef2ff 50%, #e0e7ff 100%);
+  --theme-color-shadow: rgba(88, 86, 214, 0.15);
+  --theme-text-accent: #4642B0;
+}
+
+/* Theme — Art (Pink) */
+[data-theme="art"] {
+  --theme-primary: #FF2D55;
+  --theme-bg-gradient: linear-gradient(160deg, #f7f0f2 0%, #fff1f3 50%, #ffe4e8 100%);
+  --theme-color-shadow: rgba(255, 45, 85, 0.15);
+  --theme-text-accent: #CC2444;
+}
+
+/* Theme — Computer Science (Teal) */
+[data-theme="cs"] {
+  --theme-primary: #00C7BE;
+  --theme-bg-gradient: linear-gradient(160deg, #f0f5f5 0%, #ecfefe 50%, #ccfbf1 100%);
+  --theme-color-shadow: rgba(0, 199, 190, 0.15);
+  --theme-text-accent: #009F98;
+}
+
+/* Theme — Neutral (Break) */
+[data-theme="neutral"] {
+  --theme-primary: #8E8E93;
+  --theme-bg-gradient: linear-gradient(160deg, #f5f5f7 0%, #f0f0f2 50%, #e8e8ed 100%);
+  --theme-color-shadow: rgba(142, 142, 147, 0.1);
+  --theme-text-accent: #636366;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  transition: background 0.8s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}

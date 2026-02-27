@@ -1,0 +1,461 @@
+/* ===========================
+   SCHEDULE — 3D Carousel
+   =========================== */
+
+/* ---- Schedule Header: Date + Contextual Banner ---- */
+.schedule-header {
+    padding: 0 10px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.schedule-date {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.85rem;
+    font-weight: var(--font-medium);
+    color: var(--text-muted);
+    padding: 0 2px;
+}
+
+.schedule-date i {
+    font-size: 0.95rem;
+    opacity: 0.7;
+}
+
+.schedule-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: var(--radius-md);
+    font-size: 0.82rem;
+    font-weight: var(--font-semibold);
+    line-height: 1.4;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 0.5px solid rgba(255, 255, 255, 0.4);
+    animation: bannerSlideIn 0.4s ease-out;
+}
+
+@keyframes bannerSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.schedule-banner i {
+    font-size: 1.05rem;
+    flex-shrink: 0;
+}
+
+.schedule-banner span {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Greeting: green tint */
+.schedule-banner--greeting {
+    background: rgba(52, 199, 89, 0.18);
+    color: #1a6d34;
+    border-color: rgba(52, 199, 89, 0.3);
+}
+
+.schedule-banner--greeting i {
+    color: #34C759;
+}
+
+/* Ending: amber tint */
+.schedule-banner--ending {
+    background: rgba(255, 149, 0, 0.18);
+    color: #8a5a00;
+    border-color: rgba(255, 149, 0, 0.3);
+}
+
+.schedule-banner--ending i {
+    color: #FF9500;
+}
+
+/* Info: blue tint */
+.schedule-banner--info {
+    background: rgba(0, 122, 255, 0.14);
+    color: #004fa3;
+    border-color: rgba(0, 122, 255, 0.25);
+}
+
+.schedule-banner--info i {
+    color: #007AFF;
+}
+
+/* Outer container with perspective */
+.timetable-container {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0;
+    cursor: grab;
+    user-select: none;
+    perspective: 1200px;
+    perspective-origin: 50% 50%;
+}
+
+.timetable-container:active {
+    cursor: grabbing;
+}
+
+/* Hide timeline branch & bullet */
+.timeline-branch,
+.node-bullet {
+    display: none;
+}
+
+/* 3D Carousel Stage */
+.timetable-list {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+/* ---- Card on the cylinder ---- */
+.timeline-node {
+    position: absolute;
+    left: 0;
+    right: 0;
+    width: 94%;
+    margin: 0 auto;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    will-change: transform, opacity;
+}
+
+/* ---- 3D Glass Card ---- */
+.node-card {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    min-height: 11rem;
+    /* Increased by ~30% from 8.5rem */
+    background: linear-gradient(145deg,
+            rgba(255, 255, 255, 0.85) 0%,
+            /* Heavier opacity */
+            rgba(255, 255, 255, 0.65) 50%,
+            rgba(255, 255, 255, 0.45) 100%);
+    backdrop-filter: blur(40px) saturate(200%);
+    /* Stronger blur to block text behind */
+    -webkit-backdrop-filter: blur(40px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    /* Stronger border definition */
+    border-radius: 20px;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.65) inset,
+        0 6px 20px rgba(0, 0, 0, 0.08),
+        0 2px 6px rgba(0, 0, 0, 0.04);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* Inner light reflection */
+.node-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(180deg,
+            rgba(255, 255, 255, 0.3) 0%,
+            transparent 100%);
+    border-radius: 20px 20px 0 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Center card — prominent */
+.timeline-node.carousel-center .node-card {
+    background: linear-gradient(145deg,
+            rgba(255, 255, 255, 0.95) 0%,
+            /* Opaque center card */
+            rgba(255, 255, 255, 0.75) 50%,
+            rgba(255, 255, 255, 0.6) 100%);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.75) inset,
+        0 14px 44px rgba(0, 0, 0, 0.12),
+        0 4px 14px rgba(0, 0, 0, 0.06);
+    border-color: rgba(255, 255, 255, 0.7);
+    transform: scale(1.02);
+}
+
+/* Active (NOW) */
+.timeline-node.active .node-card {
+    border-color: rgba(0, 122, 255, 0.2);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.7) inset,
+        0 12px 40px var(--theme-color-shadow),
+        0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.timeline-node.active.carousel-center .node-card {
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.8) inset,
+        0 18px 52px var(--theme-color-shadow),
+        0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* ===========================
+   Card Layout: Thumb + Body
+   =========================== */
+
+/* Left thumbnail */
+.card-thumb {
+    width: 8.5rem;
+    /* Increased 30% from 6.5rem */
+    min-height: 11rem;
+    /* Match new card min-height */
+    flex-shrink: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+    position: relative;
+}
+
+.card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.timeline-node.carousel-center .card-thumb img {
+    transform: scale(1.08);
+}
+
+.card-thumb--icon {
+    background: rgba(200, 215, 235, 0.2);
+    font-size: 2rem;
+    color: var(--text-muted);
+}
+
+/* Right body */
+.card-body {
+    flex: 1;
+    min-width: 0;
+    padding: 1.25rem 1.5rem;
+    /* Slightly larger padding to breathe inside the bigger card */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.6rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* ---- Header Row: Period Badge + Time + NOW ---- */
+.card-header-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.period-badge {
+    font-size: 0.8rem;
+    /* Scaled up */
+    font-weight: var(--font-bold);
+    padding: 0.3rem 0.6rem;
+    border-radius: 0.4rem;
+    background: rgba(0, 122, 255, 0.1);
+    color: #007AFF;
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+    font-feature-settings: "tnum";
+}
+
+.period-badge--break {
+    background: rgba(255, 149, 0, 0.1);
+    color: #FF9500;
+    padding: 0.3rem 0.5rem;
+    font-size: 0.85rem;
+}
+
+.card-time {
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: var(--font-medium);
+    color: var(--text-muted);
+    font-feature-settings: "tnum";
+}
+
+.timeline-node.active .card-time {
+    color: var(--theme-text-accent);
+}
+
+/* ---- Title ---- */
+.card-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    /* Scaled up from 1.1rem */
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    line-height: 1.3;
+    /* Allow multi-line wrapping instead of single-line truncation */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* Maximum of 2 lines */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal;
+}
+
+.timeline-node.active .card-title {
+    color: var(--theme-text-accent);
+    font-weight: var(--font-bold);
+}
+
+/* ---- Meta: Room ---- */
+.card-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-room {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: var(--font-medium);
+}
+
+.card-room i {
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
+
+/* ---- Teacher Row ---- */
+.card-teacher {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+.teacher-avatar {
+    width: 1.8rem;
+    /* Scaled up */
+    height: 1.8rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: var(--font-bold);
+    color: white;
+    letter-spacing: 0.03em;
+    flex-shrink: 0;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.teacher-name {
+    font-size: 0.95rem;
+    /* Scaled up */
+    color: var(--text-secondary);
+    font-weight: var(--font-medium);
+    white-space: normal;
+    /* Allow teacher names to wrap if needed */
+    line-height: 1.2;
+}
+
+/* ---- Status Tag (NOW) ---- */
+.status-tag {
+    font-size: 0.65rem;
+    font-weight: var(--font-bold);
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--theme-primary);
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+    margin-left: auto;
+    box-shadow: 0 2px 8px var(--theme-color-shadow);
+    animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 2px 8px var(--theme-color-shadow);
+    }
+
+    50% {
+        box-shadow: 0 2px 16px var(--theme-color-shadow),
+            0 0 6px var(--theme-primary);
+    }
+}
+
+/* ---- Navigation Arrows (44px min touch target — Apple HIG) ---- */
+.carousel-nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 0.5px solid rgba(255, 255, 255, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.carousel-nav:hover {
+    background: rgba(255, 255, 255, 0.75);
+    color: var(--text-primary);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.carousel-nav:active {
+    transform: translateX(-50%) scale(0.92);
+}
+
+.carousel-nav--up {
+    top: 2px;
+}
+
+.carousel-nav--down {
+    bottom: 2px;
+}
+
+.carousel-nav.hidden {
+    opacity: 0;
+    pointer-events: none;
+}

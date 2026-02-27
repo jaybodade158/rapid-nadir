@@ -1,0 +1,436 @@
+/* Smartboard Sync Modal Styles */
+
+/* Modal Backdrop */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-backdrop.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Modal Content Card */
+.modal-card {
+    background: #ffffff;
+    width: 90%;
+    max-width: 450px;
+    padding: 2rem;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    position: relative;
+    transform: scale(0.95) translateY(10px);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.modal-backdrop.active .modal-card {
+    transform: scale(1) translateY(0);
+}
+
+/* Close Button */
+.close-modal-btn {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: none;
+    border: none;
+    color: #9ca3af;
+    cursor: pointer;
+    font-size: 1.25rem;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: background 0.2s, color 0.2s;
+}
+
+.close-modal-btn:hover {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+/* Header Section */
+.modal-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* Icon Wrapper Variants */
+.icon-wrapper {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.icon-wrapper i {
+    font-size: 28px;
+}
+
+/* Sync Mode (green) */
+.icon-wrapper.icon-sync {
+    background: #dcfce7;
+}
+
+.icon-wrapper.icon-sync i {
+    color: #166534;
+}
+
+/* Upcoming Mode (blue) */
+.icon-wrapper.icon-upcoming {
+    background: #dbeafe;
+}
+
+.icon-wrapper.icon-upcoming i {
+    color: #1e40af;
+}
+
+/* Completed Mode (slate) */
+.icon-wrapper.icon-completed {
+    background: #f1f5f9;
+}
+
+.icon-wrapper.icon-completed i {
+    color: #64748b;
+}
+
+.modal-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #111827;
+    margin: 0 0 0.5rem 0;
+}
+
+.modal-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: #6b7280;
+    line-height: 1.5;
+    max-width: 340px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Period Status Badges */
+.period-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.period-status.upcoming {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.period-status.completed {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+/* ─── OTP Display Styles ─────────────────── */
+.otp-container {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 24px 0;
+    padding: 20px;
+    background: transparent;
+    border-radius: 20px;
+    border: none;
+}
+
+.otp-digit-box {
+    width: 70px;
+    height: 80px;
+    background: var(--glass-bg-thick, #f8fafc);
+    border: 2px solid var(--glass-border, #e2e8f0);
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--font-display, 'Outfit', sans-serif);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--text-primary, #0f172a);
+    box-shadow: var(--glass-shadow, 0 1px 3px rgba(0, 0, 0, 0.06));
+    opacity: 0;
+    /* Animated in by JS */
+}
+
+/* Info Banner */
+.info-banner {
+    border: 1px solid #dcfce7;
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.info-banner i {
+    color: #15803d;
+    font-size: 1.25rem;
+    margin-top: 2px;
+}
+
+.info-banner p {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    color: #166534;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Completed Banner */
+.completed-banner {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    width: 100%;
+    box-sizing: border-box;
+    background: #f8fafc;
+}
+
+.completed-banner>i {
+    color: #22c55e;
+    font-size: 1.5rem;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.completed-banner strong {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: #1e293b;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.completed-banner p {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* ─── Summary Content Styles ─────────────── */
+.summary-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+}
+
+/* Activity Tag Row */
+.summary-row {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 4px;
+}
+
+.activity-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: color-mix(in srgb, var(--tag-color) 12%, transparent);
+    color: var(--tag-color);
+    letter-spacing: 0.02em;
+}
+
+.activity-tag i {
+    font-size: 0.9rem;
+}
+
+/* Summary Items */
+.summary-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 1px solid #f1f5f9;
+    transition: border-color 0.2s;
+}
+
+.summary-item:hover {
+    border-color: #e2e8f0;
+}
+
+.summary-item-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.summary-item-icon i {
+    font-size: 1rem;
+    color: #64748b;
+}
+
+.summary-item-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.summary-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.summary-value {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.4;
+}
+
+/* ─── Action Buttons ─────────────────────── */
+.modal-footer {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+}
+
+.btn-cancel {
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: #4b5563;
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn-cancel:hover {
+    background: #f3f4f6;
+    color: #1f2937;
+}
+
+.btn-sync {
+    flex: 1;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #ffffff;
+    background: #0f172a;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.btn-sync:hover {
+    background: #1e293b;
+    transform: translateY(-1px);
+}
+
+.btn-sync:active {
+    transform: translateY(0);
+}
+
+/* Got It Button (Summary Mode) */
+.btn-got-it {
+    flex: 1;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #ffffff;
+    background: #3b82f6;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2);
+}
+
+.btn-got-it:hover {
+    background: #2563eb;
+    transform: translateY(-1px);
+}
+
+.btn-got-it:active {
+    transform: translateY(0);
+}
+
+/* Focus states */
+.btn-cancel:focus-visible,
+.btn-sync:focus-visible,
+.btn-got-it:focus-visible,
+.close-modal-btn:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}

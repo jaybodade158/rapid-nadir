@@ -1,0 +1,76 @@
+.mood-widget {
+    padding: 10px 0 0;
+    border-top: 0.5px solid rgba(0, 0, 0, 0.06);
+}
+
+.mood-widget h4 {
+    margin: 0 0 8px 0;
+    font-weight: var(--font-semibold);
+    color: var(--text-secondary);
+    font-size: var(--text-base);
+}
+
+.mood-meter {
+    height: 3px;
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.mood-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-green), var(--accent-gold));
+    border-radius: 2px;
+}
+
+.mood-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    font-weight: var(--font-medium);
+    margin-bottom: 10px;
+}
+
+.suggestion-cards {
+    display: flex;
+    gap: 10px;
+}
+
+.card {
+    flex: 1;
+    background: var(--glass-bg-card);
+    backdrop-filter: blur(12px) saturate(150%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    border: 0.5px solid var(--glass-border);
+    transition: opacity 0.2s ease;
+    box-shadow: var(--shadow-sm);
+    min-height: 44px;
+}
+
+.card:hover {
+    opacity: 0.85;
+}
+
+.card.active {
+    background: var(--theme-primary, #007AFF);
+    color: #fff;
+    border-color: transparent;
+}
+
+.card .icon {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.card span {
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+}

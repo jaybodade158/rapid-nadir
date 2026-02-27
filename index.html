@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pupil Live | 2026 Smartboard</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Import map so GLTFLoader's bare 'three' references resolve -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.163.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.163.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/motion@10.16.2/dist/motion.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/variables.css?v=25">
+    <link rel="stylesheet" href="css/main.css?v=31">
+    <!-- Component CSS -->
+    <link rel="stylesheet" href="css/timetable.css?v=25">
+    <link rel="stylesheet" href="css/ai.css?v=25">
+    <link rel="stylesheet" href="css/mood.css?v=25">
+    <link rel="stylesheet" href="css/tools.css?v=25">
+    <link rel="stylesheet" href="css/center-stage.css?v=38">
+    <link rel="stylesheet" href="css/screensaver.css?v=25">
+    <link rel="stylesheet" href="css/sync-modal.css?v=26">
+    <link rel="stylesheet" href="css/vibe-regenerator.css?v=35">
+    <link rel="stylesheet" href="css/exercise-break.css?v=37">
+    <link rel="stylesheet" href="css/notice-board.css">
+
+
+</head>
+
+<body data-theme="math"> <!-- Default Theme -->
+
+    <div id="app">
+        <!-- Dynamic Background -->
+        <div id="bg-container">
+            <canvas id="dynamic-bg-canvas"></canvas>
+            <img id="bg-image" src="" alt="Background" style="display: none;"> <!-- Hide static image -->
+        </div>
+        <div id="bg-overlay"></div>
+
+        <header role="banner">
+            <div class="logo">PUPIL_LIVE // OS</div>
+            <div class="clock" id="clock-display" aria-label="Current time">00:00</div>
+            <div class="user-profile" aria-label="Class information">
+                <span>SECTOR 10-A</span>
+            </div>
+        </header>
+
+        <main class="content-wrapper">
+            <!-- Left Side: Timetable & Quick Info -->
+            <section class="glass-panel" id="sidebar" role="complementary" aria-label="Schedule">
+                <h3>Live Timeline</h3>
+                <div id="timetable-container" role="region" aria-label="Class timetable"></div>
+            </section>
+
+            <!-- Center: Active Workspace / AI / Tools -->
+            <section class="glass-panel" id="main-stage" role="main" aria-label="Main workspace"
+                style="padding: 0; overflow: hidden;">
+                <div id="stage-content">
+                    <!-- CenterStage.js renders Hero Portal + Bento Grid here -->
+                </div>
+            </section>
+
+            <!-- Right: Mood & Assistant Status -->
+            <section class="glass-panel" id="assistant-panel" role="complementary"
+                aria-label="AI Assistant and class mood">
+
+                <!-- Top Split: Notice Board -->
+                <div class="assistant-split-top">
+                    <h3>Global Transmissions</h3>
+                    <div id="avatar-container" role="region" aria-label="School notices"></div>
+                </div>
+
+                <!-- Bottom Split: Class Boosters -->
+                <div class="assistant-split-bottom">
+                    <h4 class="boosters-header">System Augments</h4>
+                    <div class="boosters-grid">
+                        <!-- Vibe Reset Tile -->
+                        <div class="vibe-nav-tile" id="vibe-nav-tile">
+                            <div class="vibe-tile-glow"></div>
+                            <div class="vibe-tile-content">
+                                <div class="vibe-tile-icon">
+                                    <i class="ph ph-wind"></i>
+                                </div>
+                                <div class="vibe-tile-label">Vibe Reset</div>
+                                <div class="vibe-tile-hint">Calm & breathe</div>
+                            </div>
+                        </div>
+
+                        <!-- Exercise Break Tile -->
+                        <div class="exercise-nav-tile" id="exercise-nav-tile">
+                            <div class="exercise-tile-glow"></div>
+                            <div class="vibe-tile-content">
+                                <div class="vibe-tile-icon exercise-icon-style">
+                                    <i class="ph ph-person-arms-spread"></i>
+                                </div>
+                                <div class="vibe-tile-label">Stretch Break</div>
+                                <div class="vibe-tile-hint">Move & energize</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer role="contentinfo">
+            <div class="status-indicator">
+                <div class="dot" aria-hidden="true"></div>
+                <span>Pupil Teach Connected</span>
+            </div>
+
+            <button class="sound-toggle" id="sound-toggle" title="Toggle Sound" aria-label="Toggle ambient sound">
+                <i class="ph ph-speaker-high"></i>
+            </button>
+
+            <div class="status-indicator">
+                <div class="dot" aria-hidden="true"></div>
+                <span>32 Students Active</span>
+            </div>
+        </footer>
+
+        <!-- Overlays -->
+        <div id="screensaver-overlay" class="hidden"></div>
+
+        <!-- Smartboard Sync Modal (Content rendered by JS) -->
+        <div id="sync-modal-backdrop" class="modal-backdrop">
+            <div class="modal-card">
+                <!-- Dynamic content injected by app.js -->
+            </div>
+        </div>
+
+
+        <script type="module" src="js/app.js?v=52"></script>
+</body>
+
+</html>

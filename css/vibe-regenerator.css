@@ -1,0 +1,307 @@
+/* ═══════════════════════════════════════════════════════════
+ *  Vibe Regenerator — Immersive Full-Screen Experience
+ * ═══════════════════════════════════════════════════════════ */
+
+/* --- Full-Screen Container --- */
+.vibe-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: #0a0a1a;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+.vibe-screen.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.vibe-screen.exiting {
+    opacity: 0;
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Canvas (Fills entire screen) --- */
+#vibe-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- UI Overlay (on top of canvas) --- */
+.vibe-ui {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+}
+
+/* --- Breathing Ring --- */
+.vibe-breath-ring {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    box-shadow:
+        0 0 60px rgba(79, 172, 254, 0.08),
+        inset 0 0 40px rgba(79, 172, 254, 0.05);
+    transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 4s ease,
+        border-color 2s ease;
+    margin-bottom: 40px;
+}
+
+.vibe-breath-ring.inhale {
+    transform: scale(1.4);
+    border-color: rgba(79, 172, 254, 0.4);
+    box-shadow:
+        0 0 80px rgba(79, 172, 254, 0.15),
+        inset 0 0 60px rgba(79, 172, 254, 0.08);
+}
+
+.vibe-breath-ring.hold {
+    border-color: rgba(161, 140, 209, 0.3);
+    box-shadow:
+        0 0 60px rgba(161, 140, 209, 0.1),
+        inset 0 0 40px rgba(161, 140, 209, 0.06);
+}
+
+.vibe-breath-ring.exhale {
+    transform: scale(1);
+    border-color: rgba(67, 233, 123, 0.25);
+    transition-duration: 6s;
+    box-shadow:
+        0 0 40px rgba(67, 233, 123, 0.06),
+        inset 0 0 30px rgba(67, 233, 123, 0.04);
+}
+
+/* --- Center Text --- */
+.vibe-center-text {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.vibe-instruction {
+    font-family: var(--font-display, 'Inter', sans-serif);
+    font-size: 1.8rem;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    margin-bottom: 12px;
+    transition: opacity 0.5s ease;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+}
+
+.vibe-timer-display {
+    font-family: var(--font-display, 'Inter', sans-serif);
+    font-size: 1rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.35);
+    letter-spacing: 0.1em;
+    font-feature-settings: "tnum";
+    font-variant-numeric: tabular-nums;
+}
+
+/* --- Back Button --- */
+.vibe-back-btn {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.6);
+    padding: 12px 28px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    letter-spacing: 0.02em;
+}
+
+.vibe-back-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.9);
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Navigation Tile (Right Column) --- */
+.vibe-nav-tile {
+    position: relative;
+    flex: 1;
+    border-radius: var(--radius-lg, 20px);
+    overflow: hidden;
+    background: linear-gradient(145deg, #0d1025 0%, #141832 50%, #0a0e20 100%);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.4s ease,
+        border-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+}
+
+.vibe-nav-tile:hover {
+    transform: scale(1.02);
+    border-color: rgba(79, 172, 254, 0.2);
+    box-shadow: 0 8px 40px rgba(79, 172, 254, 0.08);
+}
+
+.vibe-nav-tile:active {
+    transform: scale(0.98);
+}
+
+/* Ambient glow inside tile */
+.vibe-tile-glow {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 30% 40%, rgba(79, 172, 254, 0.12), transparent 60%),
+        radial-gradient(circle at 70% 60%, rgba(161, 140, 209, 0.08), transparent 50%);
+    animation: tileGlowShift 8s ease-in-out infinite alternate;
+}
+
+@keyframes tileGlowShift {
+    0% {
+        opacity: 0.6;
+    }
+
+    100% {
+        opacity: 1;
+        filter: hue-rotate(15deg);
+    }
+}
+
+.vibe-tile-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.vibe-tile-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(79, 172, 254, 0.15);
+    border: 1px solid rgba(79, 172, 254, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: rgba(79, 172, 254, 0.9);
+}
+
+.vibe-tile-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.75);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.vibe-tile-hint {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.3);
+    font-weight: 400;
+}
+
+/* --- Class Boosters Section --- */
+.boosters-header {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold);
+    color: var(--text-secondary);
+    letter-spacing: 0.01em;
+    text-transform: none;
+    margin: 0 0 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.boosters-header i {
+    color: rgba(255, 200, 50, 0.6);
+    font-size: 0.85rem;
+}
+
+.boosters-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    flex: 1;
+}
+
+/* Exercise Break Tile — matches vibe-nav-tile pattern */
+.exercise-nav-tile {
+    position: relative;
+    border-radius: var(--radius-lg, 20px);
+    overflow: hidden;
+    background: linear-gradient(145deg, #081a12 0%, #0f2a1e 50%, #071810 100%);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.4s ease,
+        border-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100px;
+}
+
+.exercise-nav-tile:hover {
+    transform: scale(1.02);
+    border-color: rgba(0, 230, 118, 0.25);
+    box-shadow: 0 8px 40px rgba(0, 230, 118, 0.1);
+}
+
+.exercise-nav-tile:active {
+    transform: scale(0.98);
+}
+
+.exercise-tile-glow {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 30% 40%, rgba(0, 230, 118, 0.12), transparent 60%),
+        radial-gradient(circle at 70% 60%, rgba(0, 229, 255, 0.08), transparent 50%);
+    animation: exerciseGlowShift 7s ease-in-out infinite alternate;
+}
+
+@keyframes exerciseGlowShift {
+    0% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 1;
+        filter: hue-rotate(10deg);
+    }
+}
+
+.exercise-icon-style {
+    background: rgba(0, 230, 118, 0.15) !important;
+    border-color: rgba(0, 230, 118, 0.25) !important;
+    color: rgba(0, 230, 118, 0.9) !important;
+}

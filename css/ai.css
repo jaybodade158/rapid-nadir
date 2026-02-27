@@ -1,0 +1,178 @@
+.ai-avatar-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-sm) 0;
+}
+
+.ai-orb {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.core {
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+    box-shadow: 0 0 16px rgba(0, 122, 255, 0.2);
+    z-index: 2;
+    animation: breath 4s infinite ease-in-out;
+}
+
+.ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    opacity: 0.4;
+}
+
+.ring-1 {
+    width: 48px;
+    height: 48px;
+    border-color: rgba(0, 122, 255, 0.25);
+    animation: spin 6s infinite linear;
+}
+
+.ring-2 {
+    width: 58px;
+    height: 58px;
+    border-color: rgba(175, 82, 222, 0.2);
+    animation: spin 9s infinite reverse linear;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes breath {
+
+    0%,
+    100% {
+        transform: scale(0.92);
+        box-shadow: 0 0 16px rgba(0, 122, 255, 0.2);
+    }
+
+    50% {
+        transform: scale(1.08);
+        box-shadow: 0 0 24px rgba(175, 82, 222, 0.15);
+    }
+}
+
+.ai-status {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    margin-top: 8px;
+    letter-spacing: 0.02em;
+}
+
+.ai-chat-window {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    padding: 10px 0;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 200px;
+}
+
+.message {
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-base);
+    max-width: 90%;
+    line-height: 1.45;
+}
+
+.message.ai {
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 0.5px solid var(--glass-border);
+    color: var(--text-primary);
+    align-self: flex-start;
+    border-bottom-left-radius: 3px;
+}
+
+.message.user {
+    background: var(--theme-primary, #007AFF);
+    color: #fff;
+    align-self: flex-end;
+    border-bottom-right-radius: 3px;
+}
+
+.ai-input-area {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.glass-input {
+    flex-grow: 1;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 0.5px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    color: var(--text-primary);
+    outline: none;
+    font-size: var(--text-base);
+    transition: border-color 0.2s ease;
+    min-height: 44px;
+}
+
+.glass-input:focus {
+    border-color: var(--theme-primary);
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+    color: var(--text-secondary);
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-btn:hover {
+    opacity: 0.7;
+}
+
+/* --- Right Column Layout Split --- */
+#assistant-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    overflow: hidden;
+}
+
+.assistant-split-top {
+    flex: 0 0 55%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+}
+
+.assistant-split-bottom {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* Vibe tile styles are in vibe-regenerator.css */

@@ -1,0 +1,109 @@
+#screensaver-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #000;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease;
+}
+
+#screensaver-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.slide {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    position: relative;
+    animation: zoomPan 20s infinite alternate;
+}
+
+.slide::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+}
+
+.slide-caption {
+    position: relative;
+    z-index: 2;
+    padding: 60px;
+    width: 100%;
+}
+
+.slide-caption h2 {
+    font-size: 3rem;
+    color: #fff;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    margin: 0;
+}
+
+.news-slide {
+    background: var(--bg-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.news-content {
+    text-align: center;
+    max-width: 800px;
+    z-index: 2;
+}
+
+.news-content h1 {
+    font-size: 8rem;
+    margin: 0;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--neon-blue);
+    opacity: 0.3;
+}
+
+.news-content h2 {
+    font-size: 4rem;
+    color: #fff;
+    margin: 20px 0;
+}
+
+.news-content p {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+}
+
+@keyframes zoomPan {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.1);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
